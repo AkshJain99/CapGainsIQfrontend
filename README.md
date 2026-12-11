@@ -1,79 +1,77 @@
-<<<<<<< HEAD
-# React + TypeScript + Vite
+# CapGainsIQ Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web app for calculating capital gains on Indian investments and finding tax-harvesting opportunities. It works with the [CapGainsIQ backend](https://github.com/AkshJain99/CapGainsIQBackend).
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Add assets with NSE stock and mutual fund search
+- Enter transactions manually, or import a Zerodha CSV or the CapGainsIQ template
+- Load demo data to try the app
+- FIFO capital gains results from the backend
+- Financial-year breakdown and loss carry-forward tracker
+- Estimated tax on realised gains
+- Tax-harvesting suggestions: use the LTCG exemption, book losses, or hold for long-term rates
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React 18, TypeScript, Vite, Recharts
 
-## Expanding the ESLint configuration
+## Getting started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+You need Node.js 20.19+ or 22.12+, and the backend running on port 8000.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone https://github.com/AkshJain99/CapGainsIQfrontend.git
+cd CapGainsIQfrontend
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open http://localhost:5173.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Set the backend address in `.env`:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
-=======
-# CapGainsIQfrontend
-CapGainsIQ
->>>>>>> 3e27a13d80a2bce3a0db188fe72b9f86fe615a53
+VITE_API_URL=http://localhost:8000
+```
 
+| Command | Purpose |
+|---------|---------|
+| `npm run dev` | Start the development server |
+| `npm run build` | Type-check and build |
+| `npm run preview` | Preview the build |
+| `npm run lint` | Run ESLint |
+
+## Project structure
+
+```
+src/
+  api/          Backend requests
+  components/   Landing page, transaction entry, results
+  config/       Tax rules and thresholds
+  data/         Demo data
+  hooks/        Calculation and storage hooks
+  types/        Shared types
+  utils/        Formatting, dates, tax estimate
+```
+
+## Data and privacy
+
+- Assets and transactions are saved in your browser's local storage.
+- They are sent to the backend to calculate results.
+- The app loads Microsoft Clarity analytics, which records how visitors use the page.
+
+## Limitations
+
+- Tax estimates exclude surcharge and cess.
+- The tax estimate does not apply carried-forward losses.
+- Tax rules are simplified, including the mid-year changes of 23 July 2024.
+- Harvesting suggestions do not include trading costs.
+
+## Disclaimer
+
+This is not tax or investment advice. Check results with a qualified tax professional before acting or filing.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
